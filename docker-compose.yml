@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: realize-api-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-HVAS}
+      POSTGRES_USER: ${DB_USER:-HvasDOCKER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-DockerHVAS}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - realize_api_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-HvasDOCKER} -d ${DB_NAME:-HVAS}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  realize_api_postgres_data:
